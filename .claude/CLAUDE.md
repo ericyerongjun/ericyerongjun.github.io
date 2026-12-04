@@ -1,21 +1,9 @@
 # Personal Academic Website
 
-Pure HTML/CSS/JS static site. No build step. Single page: everything lives in index.html.
+GitHub Pages serves static HTML, CSS, and JavaScript directly. There is no build step. Do not add frameworks or build tools.
 
-- `index.html` — the whole site: a sticky masthead nav, a 188px left sidebar
-  (`.profile`) holding the avatar and links, and a `.content` column with the
-  hand-written sections (News, About, Research, Research Projects) followed by
-  `<div id="cv-root">`, which cv-data.js fills. Layout widths match the Academic
-  Pages theme: 1280px wrapper, 188px sidebar, 52px content gutter.
-- `assets/js/cv-data.js` — the CV data (`const CV`) **and** the renderer that injects
-  Publications, Education, Research Experience, Professional Experience, Honors,
-  Technical Skills, and Languages into `#cv-root`. Single source of truth for those
-  sections; edit the data here, not the markup.
-- `assets/js/cv-pdf-generator.js` — builds the CV PDF client-side. `DEFAULT_PROFILE`
-  duplicates the profile block in cv-data.js; keep the two in sync.
-- Author lists use `**Name**` for bolding — the HTML renderer converts it, the PDF
-  renderer strips it.
-- Section ids are anchor targets for the nav in index.html; the generated ones are
-  derived from their headings.
-
-Deploy via GitHub Pages. Do not add frameworks or build tools.
+- Edit `index.html` for the homepage, including its metadata, research chapters, selected work, biography, and academic record.
+- Keep `404.html` in sync with the homepage. GitHub Pages serves it as the site's fallback.
+- Edit `cv/index.html` for the web CV. Verify academic details against the existing records before editing. The downloadable `cv/Eric_Ye_CV.pdf` is maintained separately.
+- The pages share `assets/styles-CRn52IbA.css` and the mobile menu in `assets/css/navigation.css` and `assets/js/navigation.js`. Older route bundles and CV generators are retained from earlier versions.
+- Keep existing section IDs and public asset paths stable for incoming links.

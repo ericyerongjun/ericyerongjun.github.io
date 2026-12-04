@@ -1,0 +1,28 @@
+@media (width < 48rem) {
+  #primary-links {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    justify-content: space-around;
+    gap: 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  #primary-links a {
+    display: block;
+    padding: 0.75rem 0.5rem;
+  }
+
+  nav:not([data-collapsible]) button[aria-controls="primary-links"],
+  nav[data-collapsible] button[aria-expanded="false"] + #primary-links {
+    display: none;
+  }
+
+  nav[data-collapsible] #primary-links {
+    display: block;
+    max-height: calc(100dvh - 4rem);
+    overflow: auto;
+    padding: 0 1rem 0.5rem;
+  }
+}
