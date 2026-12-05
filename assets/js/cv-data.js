@@ -144,6 +144,10 @@ const CV = {
       role:   "Program Committee Member",
       venue:  "WSDM 2027",
     },
+    {
+      role:   "Program Committee Member",
+      venue:  "DASFAA 2027",
+    },
   ],
 
   skills: [],
