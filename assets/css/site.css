@@ -1,0 +1,202 @@
+/* Shared additions to the original static theme. */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 50;
+  padding: .5rem 1rem;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: none; }
+#primary-links [aria-current="page"] { color: var(--color-fg); }
+#primary-links { column-gap: clamp(1rem, 2.3vw, 2rem); }
+header.fixed { background: linear-gradient(#000, #000e 70%, transparent); }
+:where(section, article, main)[id] { scroll-margin-top: 4rem; }
+main section.min-h-svh { scroll-margin-top: 0; }
+main section.min-h-svh[id] img + div {
+  background: linear-gradient(0deg, #000 0%, #0009 46%, #0002 85%, transparent);
+}
+main h2 { text-wrap: balance; }
+main p { text-wrap: pretty; }
+main a[href^="mailto"] { overflow-wrap: anywhere; }
+main section.min-h-svh h2 { hyphens: auto; }
+.eyebrow, .now-copy h3 {
+  color: var(--color-muted);
+  font-size: .75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.text-link, .now-copy p a, .notebook p a {
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-decoration-color: #68686c;
+  text-underline-offset: .22em;
+}
+:is(.text-link, .now-copy p a, .notebook p a):hover {
+  text-decoration-color: currentColor;
+}
+
+/* Now and contact */
+.now-grid, .entry {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2.5rem;
+}
+.now-grid {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border-bottom: 1px solid var(--color-line);
+}
+.now-heading, .notebook h1 {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 6.75vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.05em;
+}
+.now-copy p, .collaboration p, .notebook-intro {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: #c4c4c9;
+  max-width: 60ch;
+}
+.now-copy p { margin-top: .625rem; }
+.now-copy p + h3 { margin-top: 2rem; }
+.collaboration { margin-top: 2rem; }
+.collaboration p + p { margin-top: 1rem; }
+.reading-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 2rem;
+  margin-top: 2rem;
+  font-size: .9375rem;
+}
+.reading-links a { padding-block: .75rem; }
+.reading-links a:hover, .book h2 a:hover, .entry a.eyebrow:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Diary */
+.notebook { padding-block: clamp(7rem, 13vw, 11rem) 6rem; }
+.notebook-heading { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.notebook-intro { margin-top: 1.5rem; max-width: 44ch; }
+.entry, .book {
+  padding-block: clamp(2rem, 5vw, 4rem);
+  border-top: 1px solid var(--color-line);
+}
+.entry-text { max-width: 40rem; }
+.entry h2, .entry h3, .book h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.7vw, 3rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.entry h3 { margin-top: 2.75rem; font-size: 1.75rem; }
+.entry p { margin-top: 1.25rem; color: #ceced3; font-size: 1.125rem; line-height: 1.8; }
+.notebook .reading-links { border-top: 1px solid var(--color-line); padding-top: 1rem; justify-content: space-between; }
+
+/* A shelf of links to the corresponding books. */
+.shelf-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 3rem;
+}
+.spines {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  border-bottom: 1px solid #68686c;
+}
+.spines a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 3px 3px 1px 1px;
+  min-height: 18rem;
+  padding: 1.25rem 0 .75rem;
+  font-size: .875rem;
+  background: linear-gradient(90deg, #151515, #343435 22%, #252526 83%, #151515);
+  box-shadow: inset 0 1px 2px #ffffff40;
+}
+.spines a:nth-child(3n + 1) { min-height: 16rem; flex-grow: .9; }
+.spines a:nth-child(3n + 2) {
+  min-height: 19.5rem;
+  background: linear-gradient(90deg, #999998, #f0efeb 22%, #deddd9 83%, #aeaeac);
+  color: #141413;
+}
+.spines a:nth-child(4n) { min-height: 17.5rem; }
+.spines span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  font-family: var(--font-display);
+}
+.spines small {
+  width: 66%;
+  margin-top: .875rem;
+  padding-top: .5rem;
+  border-top: 1px solid;
+  font-size: .6875rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spines a { transition: transform 180ms ease; }
+  .spines a:is(:hover, :focus-visible) { transform: translateY(-.75rem); }
+}
+.book-labels, .book {
+  display: grid;
+  grid-template-columns: 3rem 1.65fr 1fr;
+  gap: 2.25rem;
+}
+.book-labels { padding-bottom: 1.25rem; }
+.book { padding-block: 2.25rem; }
+.book:target { border-color: var(--color-fg); background-color: #101010; }
+.book h2 { font-size: clamp(1.375rem, 2vw, 1.75rem); line-height: 1.24; }
+.book h2 span { font-size: .75em; color: var(--color-muted); }
+.book .eyebrow { padding-top: .4rem; font-variant-numeric: tabular-nums; }
+.book .byline { margin-top: .25rem; font-size: .9375rem; line-height: 1.6; color: var(--color-muted); }
+
+@media (width < 48rem) {
+  .now-grid, .entry, .shelf-heading { grid-template-columns: 1fr; }
+  .now-grid, .entry { gap: 1.75rem; }
+  .now-copy p, .collaboration p, .notebook-intro, .entry p { font-size: 1.0625rem; }
+  .book-labels { display: none; }
+  .book { grid-template-columns: 1.5rem 1fr; gap: 1rem; padding-block: 1.75rem; }
+  .book .byline { grid-column: 2; margin-top: 0; }
+  .spines { max-width: 30rem; width: 100%; }
+  .spines a { font-size: .8125rem; }
+}
+@media print {
+  #cv, #cv *, body > .bg-bg { background: white; color: black; }
+  #cv section > div > div { break-inside: avoid; }
+  #cv h2 { break-after: avoid; }
+}
+
+/* Older links can still land at the start of each research chapter. */
+.legacy-anchor { position: absolute; top: 0; }
+
+#sayings figure { margin-top: 3rem; }
+#sayings figure + figure {
+  padding-top: 3rem;
+  border-top: 1px solid var(--color-line);
+}
+#sayings blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6.7vw, 5.5rem);
+  line-height: 1.1;
+  letter-spacing: -.05em;
+  font-weight: 300;
+}
+#sayings p { text-wrap: balance; }
+#sayings figcaption { margin-top: 1.5rem; color: var(--color-muted); }
+#sayings a { padding-block: .625rem; }
+#sayings a:hover { color: var(--color-fg); text-decoration: underline; text-underline-offset: .25em; }

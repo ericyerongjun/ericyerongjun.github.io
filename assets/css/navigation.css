@@ -26,3 +26,12 @@
     padding: 0 1rem 0.5rem;
   }
 }
+
+/* Keep all destinations reachable when JavaScript is unavailable. */
+@media (width < 48rem) {
+  nav:not([data-collapsible]) #primary-links {
+    justify-content: start;
+    overflow-x: auto;
+    padding-inline: 1rem;
+  }
+}
