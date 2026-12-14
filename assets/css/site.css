@@ -200,3 +200,38 @@ main section.min-h-svh h2 { hyphens: auto; }
 #sayings figcaption { margin-top: 1.5rem; color: var(--color-muted); }
 #sayings a { padding-block: .625rem; }
 #sayings a:hover { color: var(--color-fg); text-decoration: underline; text-underline-offset: .25em; }
+
+.kipchoge-scene {
+  display: grid;
+  align-items: center;
+  row-gap: 2rem;
+}
+.kipchoge-scene img { width: 100%; height: auto; }
+.kipchoge figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+.kipchoge figcaption a {
+  text-decoration: underline;
+  text-decoration-color: #68686c;
+  text-underline-offset: .22em;
+}
+.kipchoge-date { white-space: nowrap; }
+.kipchoge-date::before { content: "· "; }
+@media (width < 30rem) {
+  .kipchoge-date { display: block; }
+  .kipchoge-date::before { content: none; }
+}
+@media (min-width: 48rem) {
+  .kipchoge-scene > * { grid-area: 1 / 1; }
+  .kipchoge-scene img {
+    width: 78%;
+    justify-self: end;
+    mask-image: linear-gradient(to right, transparent, #000 49%);
+  }
+  .kipchoge-quote { position: relative; width: 46%; }
+}
